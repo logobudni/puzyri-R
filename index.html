@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dcf6fc">
+  <meta name="description" content="Назови слово и лопни пузырь. Два уровня: звук Р в начале и в середине слова.">
+  <title>Лопни пузырь! · Звук Р</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scenery" aria-hidden="true"><div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="hill hill-one"></div><div class="hill hill-two"></div><div class="deco deco-one"></div><div class="deco deco-two"></div><div class="deco deco-three"></div></div>
+  <section id="level-menu" class="level-menu" aria-labelledby="menu-title">
+    <h1 id="menu-title">Выбери уровень</h1>
+    <div class="level-tiles" role="group" aria-label="Позиция звука Р">
+      <button class="level-tile" data-level="initial" aria-label="Р в начале слова"><img src="ui/level-initial.png" alt="Р в начале слова" draggable="false"></button>
+      <button class="level-tile" data-level="middle" aria-label="Р в середине слова"><img src="ui/level-middle.png" alt="Р в середине слова" draggable="false"></button>
+    </div>
+    <p>Назови слово и лопни пузырь</p>
+  </section>
+  <main id="game" class="game" hidden>
+    <header class="topbar"><p id="instruction">Назови слово и лопни пузырь</p></header>
+    <section id="board" class="board" aria-label="Пузыри с картинками"></section>
+    <footer>
+      <div class="progressbar"><span id="stage">1 / 3</span><div class="progress-track" role="progressbar" aria-label="Лопнули пузырей на этапе" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0"><div id="progress-fill"></div></div><b id="count">0 / 27</b></div>
+<nav class="tools" aria-label="Управление игрой">
+        <button id="levels" class="tool" aria-label="Выбрать уровень" title="Выбрать уровень"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg></button>
+        <button id="sound" class="tool" aria-label="Выключить звуки" aria-pressed="true" title="Звуки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+        <button id="motion" class="tool" aria-label="Остановить движение" aria-pressed="false" title="Остановить движение"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="motion-icon" d="M8 5v14M16 5v14"/></svg></button>
+        <button id="fullscreen" class="tool" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button>
+        <button id="restart" class="tool" aria-label="Начать заново" title="Начать заново"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
+      </nav>
+    </footer>
+    <p id="hint" class="sr-only" role="status">Первый этап. Назови слово и лопни пузырь.</p>
+  </main>
+  <div id="particles" aria-hidden="true"></div>
+  <script src="game.js"></script>
+</body>
+</html>
