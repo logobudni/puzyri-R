@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#dcf6fc">
-  <meta name="description" content="Назови слово и лопни пузырь. Два уровня: звук Р в начале и в середине слова.">
-  <title>Лопни пузырь! · Звук Р</title>
+  <meta name="description" content="Назови слово и лопни пузырь. Четыре уровня: звуки Р и Рь в начале и в середине слова.">
+  <title>Лопни пузырь! · Звуки Р и Рь</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="scenery" aria-hidden="true"><div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="hill hill-one"></div><div class="hill hill-two"></div><div class="deco deco-one"></div><div class="deco deco-two"></div><div class="deco deco-three"></div></div>
   <section id="level-menu" class="level-menu" aria-labelledby="menu-title">
     <h1 id="menu-title">Выбери уровень</h1>
-    <div class="level-tiles" role="group" aria-label="Позиция звука Р">
+    <div class="level-tiles" role="group" aria-label="Звуки Р и Рь">
       <button class="level-tile" data-level="initial" aria-label="Р в начале слова"><img src="ui/level-initial.png" alt="Р в начале слова" draggable="false"></button>
       <button class="level-tile" data-level="middle" aria-label="Р в середине слова"><img src="ui/level-middle.png" alt="Р в середине слова" draggable="false"></button>
+      <button class="level-tile soft-tile soft-initial" data-level="softInitial" aria-label="Рь в начале слова"><span class="soft-plaque"><span>Рь в начале<br>слова</span></span></button>
+      <button class="level-tile soft-tile soft-middle" data-level="softMiddle" aria-label="Рь в середине слова"><span class="soft-plaque"><span>Рь в середине<br>слова</span></span></button>
     </div>
     <p>Назови слово и лопни пузырь</p>
   </section>

@@ -30,7 +30,57 @@ const INITIAL_WORDS = [
   {word:'ролики',file:'initial-skates'},
   {word:'ромб',file:'initial-diamond'},
 ];
-const LEVELS = { initial: { title: 'Р в начале слова', words: INITIAL_WORDS }, middle: { title: 'Р в середине слова', words: MIDDLE_WORDS } };
+const SOFT_INITIAL_WORDS = [
+  {"word": "ресницы", "file": "soft-initial-eyelashes"},
+  {"word": "речь", "file": "soft-initial-speech"},
+  {"word": "рюмка", "file": "soft-initial-glass"},
+  {"word": "рисунок", "file": "soft-initial-drawing"},
+  {"word": "решётка", "file": "soft-initial-grille"},
+  {"word": "рюкзак", "file": "soft-initial-backpack"},
+  {"word": "репа", "file": "soft-initial-turnip"},
+  {"word": "рябина", "file": "soft-initial-rowan"},
+  {"word": "ребёнок", "file": "soft-initial-child-blond"},
+  {"word": "Рим", "file": "soft-initial-rome"},
+  {"word": "рис", "file": "soft-initial-rice"},
+  {"word": "ремень", "file": "soft-initial-belt"},
+  {"word": "реветь", "file": "soft-initial-cry"},
+  {"word": "решётка", "file": "soft-initial-grille-sticker"},
+  {"word": "редис", "file": "soft-initial-radish"},
+  {"word": "рябчик", "file": "soft-initial-grouse"},
+  {"word": "резинка", "file": "soft-initial-elastic"},
+  {"word": "ребёнок", "file": "soft-initial-child-brown"},
+];
+const SOFT_MIDDLE_WORDS = [
+  {"word": "шарик", "file": "soft-middle-balloon"},
+  {"word": "перец", "file": "soft-middle-pepper"},
+  {"word": "барин", "file": "soft-middle-nobleman"},
+  {"word": "берёза", "file": "soft-middle-birch"},
+  {"word": "черепаха", "file": "soft-middle-turtle"},
+  {"word": "балерина", "file": "soft-middle-ballerina"},
+  {"word": "мандарин", "file": "soft-middle-mandarin"},
+  {"word": "гиря", "file": "soft-middle-weight"},
+  {"word": "ирис", "file": "soft-middle-iris"},
+  {"word": "варенье", "file": "soft-middle-jam"},
+  {"word": "варежка", "file": "soft-middle-mitten"},
+  {"word": "верёвки", "file": "soft-middle-ropes"},
+  {"word": "горилла", "file": "soft-middle-gorilla"},
+  {"word": "черешня", "file": "soft-middle-cherries"},
+  {"word": "орех", "file": "soft-middle-nut"},
+  {"word": "огурец", "file": "soft-middle-cucumber"},
+  {"word": "карета", "file": "soft-middle-carriage"},
+  {"word": "корица", "file": "soft-middle-cinnamon"},
+  {"word": "моряк", "file": "soft-middle-sailor"},
+  {"word": "море", "file": "soft-middle-sea"},
+  {"word": "ожерелье", "file": "soft-middle-necklace"},
+  {"word": "сухари", "file": "soft-middle-croutons"},
+  {"word": "тарелка", "file": "soft-middle-plate"},
+];
+const LEVELS = {
+  initial: { title: 'Р в начале слова', words: INITIAL_WORDS },
+  middle: { title: 'Р в середине слова', words: MIDDLE_WORDS },
+  softInitial: { title: 'Рь в начале слова', words: SOFT_INITIAL_WORDS },
+  softMiddle: { title: 'Рь в середине слова', words: SOFT_MIDDLE_WORDS }
+};
 const STAGE_COUNT = 3;
 const BUBBLES_PER_STAGE = 27;
 let selectedLevel = null;
@@ -117,8 +167,15 @@ function start() {
   if (!selectedLevel) { showMenu(); return; }
   clearTimeout(stageTimer);
   const words = shuffle(LEVELS[selectedLevel].words);
-  const wordsPerStage = Math.ceil(words.length / STAGE_COUNT);
-  stages = Array.from({ length: STAGE_COUNT }, (_, i) => words.slice(i * wordsPerStage, (i + 1) * wordsPerStage));
+  const baseSize = Math.floor(words.length / STAGE_COUNT);
+  const extra = words.length % STAGE_COUNT;
+  let offset = 0;
+  stages = Array.from({ length: STAGE_COUNT }, (_, i) => {
+    const size = baseSize + (i < extra ? 1 : 0);
+    const group = words.slice(offset, offset + size);
+    offset += size;
+    return group;
+  });
   stage = 0;
   startStage();
 }
