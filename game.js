@@ -75,15 +75,456 @@ const SOFT_MIDDLE_WORDS = [
   {"word": "сухари", "file": "soft-middle-croutons"},
   {"word": "тарелка", "file": "soft-middle-plate"},
 ];
+const FINAL_WORDS = [
+  {
+    "word": "бобёр",
+    "file": "final-beaver"
+  },
+  {
+    "word": "веер",
+    "file": "final-fan"
+  },
+  {
+    "word": "вентилятор",
+    "file": "final-ventilator"
+  },
+  {
+    "word": "вор",
+    "file": "final-thief"
+  },
+  {
+    "word": "забор",
+    "file": "final-fence"
+  },
+  {
+    "word": "инжир",
+    "file": "final-fig"
+  },
+  {
+    "word": "кальмар",
+    "file": "final-squid"
+  },
+  {
+    "word": "комар",
+    "file": "final-mosquito"
+  },
+  {
+    "word": "компьютер",
+    "file": "final-computer"
+  },
+  {
+    "word": "костёр",
+    "file": "final-campfire"
+  },
+  {
+    "word": "лайнер",
+    "file": "final-liner"
+  },
+  {
+    "word": "мухомор",
+    "file": "final-flyagaric"
+  },
+  {
+    "word": "повар",
+    "file": "final-cook"
+  },
+  {
+    "word": "пожар",
+    "file": "final-fire"
+  },
+  {
+    "word": "помидор",
+    "file": "final-tomato"
+  },
+  {
+    "word": "самовар",
+    "file": "final-samovar"
+  },
+  {
+    "word": "сахар",
+    "file": "final-sugar"
+  },
+  {
+    "word": "светофор",
+    "file": "final-trafficlight"
+  },
+  {
+    "word": "свитер",
+    "file": "final-sweater"
+  },
+  {
+    "word": "сыр",
+    "file": "final-cheese"
+  },
+  {
+    "word": "топор",
+    "file": "final-axe"
+  },
+  {
+    "word": "хор",
+    "file": "final-choir"
+  },
+  {
+    "word": "экскаватор",
+    "file": "final-excavator"
+  },
+  {
+    "word": "шар",
+    "file": "final-balloon"
+  }
+];
+const CLUSTER_WORDS = [
+  {
+    "word": "бургер",
+    "file": "cluster-burger"
+  },
+  {
+    "word": "страус",
+    "file": "cluster-ostrich"
+  },
+  {
+    "word": "люстра",
+    "file": "cluster-chandelier"
+  },
+  {
+    "word": "фрукты",
+    "file": "cluster-fruit"
+  },
+  {
+    "word": "арфа",
+    "file": "cluster-harp"
+  },
+  {
+    "word": "крот",
+    "file": "cluster-mole"
+  },
+  {
+    "word": "крыса",
+    "file": "cluster-rat"
+  },
+  {
+    "word": "монстр",
+    "file": "cluster-monster"
+  },
+  {
+    "word": "астронавт",
+    "file": "cluster-astronaut"
+  },
+  {
+    "word": "браслет",
+    "file": "cluster-bracelet"
+  },
+  {
+    "word": "кобра",
+    "file": "cluster-cobra"
+  },
+  {
+    "word": "зебра",
+    "file": "cluster-zebra"
+  },
+  {
+    "word": "брови",
+    "file": "cluster-eyebrows"
+  },
+  {
+    "word": "бобры",
+    "file": "cluster-beavers"
+  },
+  {
+    "word": "брусника",
+    "file": "cluster-lingonberry"
+  },
+  {
+    "word": "продукты",
+    "file": "cluster-groceries"
+  },
+  {
+    "word": "пруд",
+    "file": "cluster-pond"
+  },
+  {
+    "word": "кран",
+    "file": "cluster-tap"
+  },
+  {
+    "word": "краб",
+    "file": "cluster-crab"
+  },
+  {
+    "word": "краска",
+    "file": "cluster-paint"
+  },
+  {
+    "word": "крапива",
+    "file": "cluster-nettle"
+  },
+  {
+    "word": "кролик",
+    "file": "cluster-rabbit"
+  },
+  {
+    "word": "кроссовки",
+    "file": "cluster-sneakers"
+  },
+  {
+    "word": "акробатка",
+    "file": "cluster-acrobat"
+  },
+  {
+    "word": "укроп",
+    "file": "cluster-dill"
+  },
+  {
+    "word": "круг",
+    "file": "cluster-circle"
+  },
+  {
+    "word": "морковь",
+    "file": "cluster-carrot"
+  },
+  {
+    "word": "грабли",
+    "file": "cluster-rake"
+  },
+  {
+    "word": "грамота",
+    "file": "cluster-certificate"
+  },
+  {
+    "word": "градусник",
+    "file": "cluster-thermometer"
+  },
+  {
+    "word": "гранат",
+    "file": "cluster-pomegranate"
+  },
+  {
+    "word": "граната",
+    "file": "cluster-grenade"
+  },
+  {
+    "word": "фотография",
+    "file": "cluster-photo"
+  },
+  {
+    "word": "тигр",
+    "file": "cluster-tiger"
+  },
+  {
+    "word": "виноград",
+    "file": "cluster-grapes"
+  },
+  {
+    "word": "дрова",
+    "file": "cluster-firewood"
+  },
+  {
+    "word": "ведро",
+    "file": "cluster-bucket"
+  },
+  {
+    "word": "квадрат",
+    "file": "cluster-square"
+  },
+  {
+    "word": "дротик",
+    "file": "cluster-dart"
+  },
+  {
+    "word": "дрозд",
+    "file": "cluster-thrush"
+  },
+  {
+    "word": "дракон",
+    "file": "cluster-dragon"
+  },
+  {
+    "word": "трава",
+    "file": "cluster-grass"
+  },
+  {
+    "word": "труба",
+    "file": "cluster-trumpet"
+  },
+  {
+    "word": "трамвай",
+    "file": "cluster-tram"
+  },
+  {
+    "word": "матрас",
+    "file": "cluster-mattress"
+  },
+  {
+    "word": "тетрадь",
+    "file": "cluster-notebook"
+  },
+  {
+    "word": "театр",
+    "file": "cluster-theater"
+  }
+];
+const SOFT_FINAL_WORDS = [
+  {
+    "word": "алтарь",
+    "file": "soft-final-altar"
+  },
+  {
+    "word": "богатырь",
+    "file": "soft-final-hero"
+  },
+  {
+    "word": "букварь",
+    "file": "soft-final-primer"
+  },
+  {
+    "word": "дверь",
+    "file": "soft-final-door"
+  },
+  {
+    "word": "дикарь",
+    "file": "soft-final-caveman"
+  },
+  {
+    "word": "имбирь",
+    "file": "soft-final-ginger"
+  },
+  {
+    "word": "монастырь",
+    "file": "soft-final-monastery"
+  },
+  {
+    "word": "монастырь",
+    "file": "soft-final-monastery-2"
+  },
+  {
+    "word": "пекарь",
+    "file": "soft-final-baker"
+  },
+  {
+    "word": "пескарь",
+    "file": "soft-final-gudgeon"
+  },
+  {
+    "word": "пластырь",
+    "file": "soft-final-plaster"
+  },
+  {
+    "word": "пузырь",
+    "file": "soft-final-bubble"
+  },
+  {
+    "word": "снегирь",
+    "file": "soft-final-bullfinch"
+  },
+  {
+    "word": "сухарь",
+    "file": "soft-final-crouton"
+  },
+  {
+    "word": "сухарь",
+    "file": "soft-final-crouton-2"
+  },
+  {
+    "word": "фонарь",
+    "file": "soft-final-lantern"
+  },
+  {
+    "word": "царь",
+    "file": "soft-final-tsar"
+  },
+  {
+    "word": "якорь",
+    "file": "soft-final-anchor"
+  },
+  {
+    "word": "янтарь",
+    "file": "soft-final-amber"
+  }
+];
+const SOFT_CLUSTER_WORDS = [
+  {
+    "word": "абрикос",
+    "file": "soft-cluster-apricot"
+  },
+  {
+    "word": "бревно",
+    "file": "soft-cluster-log"
+  },
+  {
+    "word": "бритва",
+    "file": "soft-cluster-razor"
+  },
+  {
+    "word": "брюки",
+    "file": "soft-cluster-trousers"
+  },
+  {
+    "word": "крем",
+    "file": "soft-cluster-cream"
+  },
+  {
+    "word": "матрёшка",
+    "file": "soft-cluster-doll"
+  },
+  {
+    "word": "мудрец",
+    "file": "soft-cluster-sage"
+  },
+  {
+    "word": "приёмник",
+    "file": "soft-cluster-radio"
+  },
+  {
+    "word": "пряжка",
+    "file": "soft-cluster-buckle"
+  },
+  {
+    "word": "пряник",
+    "file": "soft-cluster-gingerbread"
+  },
+  {
+    "word": "стрела",
+    "file": "soft-cluster-arrow"
+  },
+  {
+    "word": "трещина",
+    "file": "soft-cluster-crack"
+  },
+  {
+    "word": "три",
+    "file": "soft-cluster-three"
+  },
+  {
+    "word": "трибуна",
+    "file": "soft-cluster-podium"
+  },
+  {
+    "word": "трюфель",
+    "file": "soft-cluster-truffle"
+  },
+  {
+    "word": "тряпка",
+    "file": "soft-cluster-cloth"
+  },
+  {
+    "word": "трясина",
+    "file": "soft-cluster-swamp"
+  }
+];
 const LEVELS = {
   initial: { title: 'Р в начале слова', words: INITIAL_WORDS },
   middle: { title: 'Р в середине слова', words: MIDDLE_WORDS },
+  final: { title: 'Р в конце слова', words: FINAL_WORDS },
+  clusters: { title: 'Р в стечениях', words: CLUSTER_WORDS },
   softInitial: { title: 'Рь в начале слова', words: SOFT_INITIAL_WORDS },
-  softMiddle: { title: 'Рь в середине слова', words: SOFT_MIDDLE_WORDS }
+  softMiddle: { title: 'Рь в середине слова', words: SOFT_MIDDLE_WORDS },
+  softFinal: { title: 'Рь в конце слова', words: SOFT_FINAL_WORDS },
+  softClusters: { title: 'Рь в стечениях', words: SOFT_CLUSTER_WORDS }
 };
 const STAGE_COUNT = 3;
 const BUBBLES_PER_STAGE = 27;
 let selectedLevel = null;
+let selectedSound = null;
 const $ = id => document.getElementById(id);
 const board = $('board');
 const imagePath = item => `assets/${item.file}.png`;
@@ -155,7 +596,28 @@ function chooseLevel(key) {
   $('levels').title = `${LEVELS[key].title}. Выбрать уровень`;
   start();
 }
+function chooseSound(key) {
+  selectedSound = key;
+  document.querySelectorAll('[data-family]').forEach(button => {
+    button.hidden = button.dataset.family !== key;
+  });
+  $('menu-title').textContent = `Звук ${key === 'r' ? 'Р' : 'Рь'}. Выбери уровень`;
+  showMenu();
+}
+function showSounds(focus = false) {
+  clearTimeout(stageTimer);
+  removeTimers.forEach(clearTimeout); removeTimers.clear();
+  bubbles = []; focused = false; board.replaceChildren();
+  $('particles').replaceChildren();
+  $('game').hidden = true; $('level-menu').hidden = true;
+  $('sound-menu').hidden = false;
+  if (focus) document.querySelector(`[data-sound="${selectedSound || 'r'}"]`).focus({ preventScroll: true });
+}
+document.querySelectorAll('[data-sound]').forEach(button => button.addEventListener('click', () => chooseSound(button.dataset.sound)));
+$('choose-sound').addEventListener('click', () => showSounds(true));
 function showMenu(focus = false) {
+  if (!selectedSound) { showSounds(); return; }
+  $('sound-menu').hidden = true;
   clearTimeout(stageTimer);
   removeTimers.forEach(clearTimeout); removeTimers.clear();
   bubbles = []; focused = false; board.replaceChildren();
