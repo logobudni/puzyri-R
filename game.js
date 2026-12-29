@@ -601,7 +601,8 @@ function chooseSound(key) {
   document.querySelectorAll('[data-family]').forEach(button => {
     button.hidden = button.dataset.family !== key;
   });
-  $('menu-title').textContent = `Звук ${key === 'r' ? 'Р' : 'Рь'}. Выбери уровень`;
+  $('selected-sound').textContent = `Звук ${key === 'r' ? 'Р' : 'Рь'}`;
+  $('level-menu').dataset.sound = key;
   showMenu();
 }
 function showSounds(focus = false) {

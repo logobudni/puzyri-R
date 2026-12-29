@@ -11,26 +11,26 @@
 <body>
   <div class="scenery" aria-hidden="true"><div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="hill hill-one"></div><div class="hill hill-two"></div><div class="deco deco-one"></div><div class="deco deco-two"></div><div class="deco deco-three"></div></div>
   <section id="sound-menu" class="level-menu sound-menu" aria-labelledby="sound-title">
-    <h1 id="sound-title">Выбери звук</h1>
+    <div class="menu-heading"><span class="menu-kicker">Лопни пузырь!</span><h1 id="sound-title">Выбери звук</h1></div>
     <div class="level-tiles" role="group" aria-label="Выбор звука">
-      <button class="level-tile plaque-tile sound-tile" data-sound="r" aria-label="Звук Р"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Р</span></button>
-      <button class="level-tile plaque-tile sound-tile" data-sound="soft" aria-label="Звук Рь"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Рь</span></button>
+      <button class="level-tile art-tile sound-tile" data-sound="r" aria-label="Звук Р"><img src="ui/sound-r.png" alt="" draggable="false" decoding="async"></button>
+      <button class="level-tile art-tile sound-tile" data-sound="soft" aria-label="Звук Рь"><img src="ui/sound-soft.png" alt="" draggable="false" decoding="async"></button>
     </div>
     <p>Назови слово и лопни пузырь</p>
   </section>
   <section id="level-menu" class="level-menu" aria-labelledby="menu-title" hidden>
-    <h1 id="menu-title">Выбери уровень</h1>
+    <div class="menu-heading"><span id="selected-sound" class="sound-badge">Звук Р</span><h1 id="menu-title">Выбери уровень</h1></div>
     <div class="level-tiles" role="group" aria-label="Выбор уровня">
-      <button class="level-tile plaque-tile " data-level="initial" data-family="r" aria-label="Р в начале слова"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Р в начале<br>слова</span></button>
-      <button class="level-tile plaque-tile " data-level="middle" data-family="r" aria-label="Р в середине слова"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Р в середине<br>слова</span></button>
-      <button class="level-tile plaque-tile " data-level="final" data-family="r" aria-label="Р в конце слова"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Р в конце<br>слова</span></button>
-      <button class="level-tile plaque-tile " data-level="clusters" data-family="r" aria-label="Р в стечениях"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Р в стечениях</span></button>
-      <button class="level-tile plaque-tile " data-level="softInitial" data-family="soft" aria-label="Рь в начале слова"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Рь в начале<br>слова</span></button>
-      <button class="level-tile plaque-tile " data-level="softMiddle" data-family="soft" aria-label="Рь в середине слова"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Рь в середине<br>слова</span></button>
-      <button class="level-tile plaque-tile " data-level="softFinal" data-family="soft" aria-label="Рь в конце слова"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Рь в конце<br>слова</span></button>
-      <button class="level-tile plaque-tile " data-level="softClusters" data-family="soft" aria-label="Рь в стечениях"><img src="ui/level-plaque.png" alt="" draggable="false"><span>Рь в стечениях</span></button>
+      <button class="level-tile art-tile " data-level="initial" data-family="r" aria-label="Р в начале слова"><img src="ui/level-initial.png" alt="" draggable="false" decoding="async"></button>
+      <button class="level-tile art-tile " data-level="middle" data-family="r" aria-label="Р в середине слова"><img src="ui/level-middle.png" alt="" draggable="false" decoding="async"></button>
+      <button class="level-tile art-tile " data-level="final" data-family="r" aria-label="Р в конце слова"><img src="ui/level-final.png" alt="" draggable="false" decoding="async"></button>
+      <button class="level-tile art-tile " data-level="clusters" data-family="r" aria-label="Р в стечениях"><img src="ui/level-clusters.png" alt="" draggable="false" decoding="async"></button>
+      <button class="level-tile art-tile " data-level="softInitial" data-family="soft" aria-label="Рь в начале слова"><img src="ui/soft-initial.png" alt="" draggable="false" decoding="async"></button>
+      <button class="level-tile art-tile " data-level="softMiddle" data-family="soft" aria-label="Рь в середине слова"><img src="ui/soft-middle.png" alt="" draggable="false" decoding="async"></button>
+      <button class="level-tile art-tile " data-level="softFinal" data-family="soft" aria-label="Рь в конце слова"><img src="ui/soft-final.png" alt="" draggable="false" decoding="async"></button>
+      <button class="level-tile art-tile " data-level="softClusters" data-family="soft" aria-label="Рь в стечениях"><img src="ui/soft-clusters.png" alt="" draggable="false" decoding="async"></button>
     </div>
-    <button id="choose-sound" class="menu-back">← Выбрать звук</button>
+    <button id="choose-sound" class="menu-back"><span aria-hidden="true">←</span> Выбрать звук</button>
     <p>Назови слово и лопни пузырь</p>
   </section>
   <main id="game" class="game" hidden>
